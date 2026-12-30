@@ -13,18 +13,13 @@ export type SmilePreview = {
   photoUrl?: string;
 };
 
-export default function BeforeAfter({ cases, databaseUnavailable = false, usingDefaults = false }: { cases: SmilePreview[]; databaseUnavailable?: boolean; usingDefaults?: boolean }) {
+export default function BeforeAfter({ cases, databaseUnavailable = false }: { cases: SmilePreview[]; databaseUnavailable?: boolean }) {
   const [position, setPosition] = useState(51);
   const [selectedId, setSelectedId] = useState<number | null>(cases[0]?.id ?? null);
   const selected = cases.find(item => item.id === selectedId) ?? cases[0];
 
   if (!selected) {
-    return <div className="comparison-empty">
-      <span>{databaseUnavailable ? 'DATABASE CONNECTION UNAVAILABLE' : 'HOMEPAGE PREVIEWS · MANAGED BY REGAL'}</span>
-      <h3>{databaseUnavailable ? 'Photo previews could not load.' : 'Homepage previews are being prepared.'}</h3>
-      <p>{databaseUnavailable ? 'Please check the MySQL connection and refresh this page.' : 'Add a homepage photo preview in the admin panel to show its topic, images, and care notes here.'}</p>
-      <a href="/admin">OPEN HOMEPAGE PREVIEWS ↗</a>
-    </div>;
+    return databaseUnavailable ? <div className="comparison-empty"><h3>Smile stories are temporarily unavailable.</h3><p>Please check back soon.</p></div> : null;
   }
 
   const beforeSrc = selected.photoUrl || `/api/smile-previews/${selected.id}/before`;
@@ -39,11 +34,11 @@ export default function BeforeAfter({ cases, databaseUnavailable = false, usingD
     <div className="comparison-stage" aria-label={`Homepage photo preview: ${selected.title}`} style={{ '--position': `${position}%` } as React.CSSProperties}>
       <img className="comparison-photo comparison-photo-before" src={beforeSrc} alt={`Before treatment: ${selected.title}`} />
       <div className="comparison-photo-after" style={{ clipPath: `inset(0 0 0 ${position}%)` }}><img className="comparison-photo comparison-photo-polished" src={afterSrc} alt={`After treatment: ${selected.title}`} /></div>
-      <span className="compare-label compare-before">BEFORE <i>·</i> PHOTO STUDY</span>
-      <span className="compare-label compare-after">AFTER <i>·</i> PHOTO STUDY</span>
+      <span className="compare-label compare-before">BEFORE</span>
+      <span className="compare-label compare-after">AFTER</span>
       <input className="compare-range" type="range" min="8" max="92" value={position} onChange={event => setPosition(Number(event.target.value))} aria-label={`Drag to compare photos for ${selected.title}`} />
     </div>
-    <div className="comparison-caption"><span><b>Drag to compare.</b> Choose a topic above to explore a care conversation.</span><span>{usingDefaults ? 'DEFAULT PHOTO STUDY · ADD YOUR OWN IN ADMIN' : 'CLINIC PHOTO STUDY · ASK ABOUT YOUR OPTIONS'}</span></div>
+    <div className="comparison-caption"><span><b>Drag to compare.</b> Individual treatment results vary.</span></div>
     <div className="compare-details" role="tabpanel">
       <div><span>{selected.label}</span><h3>{selected.title}</h3><p>{selected.description}</p></div>
       <ol>

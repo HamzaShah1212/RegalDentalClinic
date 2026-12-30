@@ -32,7 +32,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div style={{ background: '#0d3029', border: '1px solid #315148', padding: '36px', marginTop: '30px' }}>
+    <div className="contact-form-panel" style={{ background: '#0d3029', border: '1px solid #315148', padding: '36px', marginTop: '30px' }}>
       {submitted ? (
         <div style={{ textAlign: 'center', padding: '20px 0' }}>
           <span style={{ fontSize: '24px', color: '#d2b271', display: 'block', marginBottom: '10px' }}>✳</span>
@@ -46,11 +46,11 @@ export default function ContactForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
+        <form className="contact-form" onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
           <div className="section-label" style={{ marginBottom: '4px' }}><span>SEND US A MESSAGE</span></div>
           <h3 style={{ font: '500 24px var(--display)', color: '#f5f1e6', margin: '0 0 10px' }}>Have a question before your visit?</h3>
           {error && <div style={{ background: '#3a1e1e', border: '1px solid #723a3a', color: '#f5cbcb', padding: '10px', fontSize: '9px' }}>{error}</div>}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+          <div className="contact-form-fields" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <label style={{ display: 'grid', gap: '6px', color: '#d3c38e', fontSize: '7px', letterSpacing: '1px', fontWeight: 700 }}>
               YOUR NAME *
               <input
