@@ -1,0 +1,31 @@
+USE regaldental;
+
+CREATE TABLE IF NOT EXISTS site_hero_settings (
+  id TINYINT UNSIGNED NOT NULL,
+  kicker VARCHAR(100) NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  headline_first VARCHAR(100) NOT NULL,
+  headline_second VARCHAR(100) NOT NULL,
+  headline_emphasis VARCHAR(100) NOT NULL,
+  intro TEXT NOT NULL,
+  primary_label VARCHAR(100) NOT NULL,
+  primary_url VARCHAR(500) NOT NULL,
+  secondary_label VARCHAR(100) NOT NULL,
+  secondary_url VARCHAR(500) NOT NULL,
+  footnote_title VARCHAR(100) NOT NULL,
+  footnote_text VARCHAR(180) NOT NULL,
+  immersive_kicker VARCHAR(160) NOT NULL,
+  immersive_first VARCHAR(100) NOT NULL,
+  immersive_second VARCHAR(100) NOT NULL,
+  hero_image_url VARCHAR(1000) NOT NULL,
+  immersive_image_url VARCHAR(1000) NOT NULL,
+  floating_label VARCHAR(100) NOT NULL,
+  floating_first VARCHAR(100) NOT NULL,
+  floating_second VARCHAR(100) NOT NULL,
+  floating_link_label VARCHAR(100) NOT NULL,
+  floating_link_url VARCHAR(500) NOT NULL,
+  side_note_first VARCHAR(100) NOT NULL,
+  side_note_second VARCHAR(100) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
