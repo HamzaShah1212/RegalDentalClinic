@@ -60,6 +60,53 @@ export default function AdminPage({ section = 'dashboard' }: { section?: AdminSe
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [editingCaseId, setEditingCaseId] = useState<number | null>(null);
+  const [caseTitle, setCaseTitle] = useState('');
+  const [caseTreatment, setCaseTreatment] = useState('');
+  const [caseSummary, setCaseSummary] = useState('');
+  const [caseConsent, setCaseConsent] = useState(false);
+  const [casePublished, setCasePublished] = useState(false);
+
+  function startEditCase(item: AdminCase) {
+    setEditingCaseId(item.id);
+    setCaseTitle(item.title);
+    setCaseTreatment(item.treatment);
+    setCaseSummary(item.summary);
+    setCaseConsent(item.consent_confirmed === 1);
+    setCasePublished(item.published === 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEditCase() {
+    setEditingCaseId(null);
+    setCaseTitle('');
+    setCaseTreatment('');
+    setCaseSummary('');
+    setCaseConsent(false);
+    setCasePublished(false);
+  }
+
+  async function saveCase(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError(''); setNotice('');
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    try {
+      const url = editingCaseId ? `/api/admin/cases/${editingCaseId}` : '/api/admin/cases';
+      const method = editingCaseId ? 'PATCH' : 'POST';
+      const response = await fetch(url, { method, body: form });
+      const data = await readJson(response);
+      if (!response.ok) { setError(data.error || 'Could not save this case.'); return; }
+      formElement.reset();
+      cancelEditCase();
+      setNotice(editingCaseId ? 'Case updated successfully in MySQL.' : 'Before and after photos saved to MySQL.');
+      await loadCases();
+    } catch {
+      setError('Could not connect to MySQL. Check your database setup.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
 
   const loadCases = useCallback(async () => {
     try {
@@ -433,19 +480,19 @@ export default function AdminPage({ section = 'dashboard' }: { section?: AdminSe
         {!previews.length ? <p className="admin-empty">No homepage previews yet. Add one above; previews are independent from patient gallery cases.</p> : <div className="admin-case-list">{previews.map(item => <article className="admin-case-row" key={item.id}><div><span>PREVIEW {String(item.id).padStart(3, '0')} · {item.is_active ? 'LIVE ON TREATMENT VIDEOS PAGE' : 'DRAFT'}</span><h3>{item.label}</h3><p>{item.title}</p></div><div><button className="admin-publish" disabled={busy} onClick={() => void changePreviewActive(item)}>{item.is_active ? 'HIDE' : 'SHOW'}</button><button className="admin-delete" disabled={busy} onClick={() => void deletePreview(item)}>DELETE</button></div></article>)}</div>}
       </section>
 </>}
-      {section === 'cases' && <>       <section className="admin-form-wrap"><div><span className="admin-kicker">03 / PATIENT GALLERY CASE</span><h2>Before, after,<br />and the story.</h2><p>These are patient-consented cases for the separate public gallery.</p></div><form className="admin-case-form" onSubmit={addCase}>
-        <label>CASE TITLE<input name="title" maxLength={160} placeholder="e.g. A more even smile" required /></label>
-        <label>TREATMENT<input name="treatment" maxLength={120} placeholder="e.g. Smile transformation" required /></label>
-        <label className="admin-wide">SHORT STORY<textarea name="summary" maxLength={2000} rows={4} placeholder="What care was provided? Keep the description clear and avoid identifying details." required /></label>
-        <label>BEFORE PHOTO<input type="file" name="beforeImage" accept="image/jpeg,image/png,image/webp" required /><small>JPEG, PNG, or WebP · up to 8 MB</small></label>
-        <label>AFTER PHOTO<input type="file" name="afterImage" accept="image/jpeg,image/png,image/webp" required /><small>JPEG, PNG, or WebP · up to 8 MB</small></label>
-        <label className="admin-consent"><input type="checkbox" name="consentConfirmed" value="true" required /><span><b>Patient permission confirmed *</b><small>I confirm the patient gave informed permission for these images to be stored and used in the gallery.</small></span></label>
-        <label className="admin-consent"><input type="checkbox" name="published" value="true" /><span><b>Publish now</b><small>Leave unchecked to save this case privately and publish it later.</small></span></label>
-        <button className="admin-submit admin-wide" disabled={busy}>{busy ? 'SAVING CASE…' : 'SAVE CASE TO MYSQL ↗'}</button>
+      {section === 'cases' && <>       <section className="admin-form-wrap"><div><span className="admin-kicker">03 / PATIENT GALLERY CASE</span><h2>{editingCaseId ? `Editing Case #${editingCaseId}` : 'Before, after,\nand the story.'}</h2><p>{editingCaseId ? 'Update details or replace photos for this gallery case.' : 'These are patient-consented cases for the separate public gallery.'}</p>{editingCaseId && <button type="button" onClick={cancelEditCase} className="admin-refresh" style={{ marginTop: '12px' }}>CANCEL EDIT ✕</button>}</div><form className="admin-case-form" onSubmit={saveCase}>
+        <label>CASE TITLE<input name="title" value={caseTitle} onChange={e => setCaseTitle(e.target.value)} maxLength={160} placeholder="e.g. A more even smile" required /></label>
+        <label>TREATMENT<input name="treatment" value={caseTreatment} onChange={e => setCaseTreatment(e.target.value)} maxLength={120} placeholder="e.g. Smile transformation" required /></label>
+        <label className="admin-wide">SHORT STORY<textarea name="summary" value={caseSummary} onChange={e => setCaseSummary(e.target.value)} maxLength={2000} rows={4} placeholder="What care was provided? Keep the description clear and avoid identifying details." required /></label>
+        <label>BEFORE PHOTO<input type="file" name="beforeImage" accept="image/jpeg,image/png,image/webp" required={!editingCaseId} /><small>JPEG, PNG, or WebP · up to 8 MB {editingCaseId && '(Leave empty to keep existing)'}</small></label>
+        <label>AFTER PHOTO<input type="file" name="afterImage" accept="image/jpeg,image/png,image/webp" required={!editingCaseId} /><small>JPEG, PNG, or WebP · up to 8 MB {editingCaseId && '(Leave empty to keep existing)'}</small></label>
+        <label className="admin-consent"><input type="checkbox" name="consentConfirmed" checked={caseConsent} onChange={e => setCaseConsent(e.target.checked)} value="true" required /><span><b>Patient permission confirmed *</b><small>I confirm the patient gave informed permission for these images to be stored and used in the gallery.</small></span></label>
+        <label className="admin-consent"><input type="checkbox" name="published" checked={casePublished} onChange={e => setCasePublished(e.target.checked)} value="true" /><span><b>Publish now</b><small>Leave unchecked to save this case privately and publish it later.</small></span></label>
+        <button className="admin-submit admin-wide" disabled={busy}>{busy ? (editingCaseId ? 'UPDATING CASE…' : 'SAVING CASE…') : (editingCaseId ? 'UPDATE CASE TO MYSQL ↗' : 'SAVE CASE TO MYSQL ↗')}</button>
       </form></section>
 
       <section className="admin-cases"><div className="admin-cases-heading"><div><span className="admin-kicker">03 / PATIENT BEFORE & AFTER GALLERY</span><h2>Saved cases <em>({cases.length})</em></h2></div><button className="admin-refresh" disabled={busy} onClick={() => void loadCases()}>REFRESH ↻</button></div>
-        {!cases.length ? <p className="admin-empty">No cases yet. Add one above; new cases stay private until published.</p> : <div className="admin-case-list">{cases.map(item => <article className="admin-case-row" key={item.id}><div><span>CASE {String(item.id).padStart(3, '0')} · {item.published ? 'PUBLIC' : 'DRAFT'} · {item.consent_confirmed ? 'CONSENT CONFIRMED' : 'NO CONSENT'}</span><h3>{item.title}</h3><p>{item.treatment} · {new Date(item.created_at).toLocaleDateString()}</p></div><div><button className="admin-publish" disabled={busy || item.consent_confirmed !== 1} onClick={() => void changePublished(item)}>{item.published ? 'UNPUBLISH' : 'PUBLISH'}</button><button className="admin-delete" disabled={busy} onClick={() => void deleteCase(item)}>DELETE</button></div></article>)}</div>}
+        {!cases.length ? <p className="admin-empty">No cases yet. Add one above; new cases stay private until published.</p> : <div className="admin-case-list">{cases.map(item => <article className="admin-case-row" key={item.id}><div><span>CASE {String(item.id).padStart(3, '0')} · {item.published ? 'PUBLIC' : 'DRAFT'} · {item.consent_confirmed ? 'CONSENT CONFIRMED' : 'NO CONSENT'}</span><h3>{item.title}</h3><p>{item.treatment} · {new Date(item.created_at).toLocaleDateString()}</p></div><div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}><button className="admin-refresh" disabled={busy} onClick={() => startEditCase(item)}>EDIT</button><button className="admin-publish" disabled={busy || item.consent_confirmed !== 1} onClick={() => void changePublished(item)}>{item.published ? 'UNPUBLISH' : 'PUBLISH'}</button><button className="admin-delete" disabled={busy} onClick={() => void deleteCase(item)}>DELETE</button></div></article>)}</div>}
       </section>
 </>}      <p className="admin-privacy">Keep patient details out of captions. Upload and publish identifiable photos only with the patient’s informed permission.</p>
     </section>}
