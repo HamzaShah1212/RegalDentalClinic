@@ -9,13 +9,10 @@ export default function GalleryCompare({ id, title, treatment, summary }: Props)
   return <article className="gallery-case" style={{ maxWidth: '920px', margin: '0 auto' }}>
     <div className="gallery-case-heading" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '14px' }}>
       <div>
-        <span style={{ fontSize: '7px', letterSpacing: '1.3px', color: '#d1b170' }}>BEFORE</span>
+        <span style={{ fontSize: '7px', letterSpacing: '1.3px', color: '#d1b170' }}>REGAL SMILE STORY</span>
         <h2 style={{ font: '600 20px var(--display)', letterSpacing: '-0.6px', margin: '5px 0 0', color: '#f3f0e6' }}>{title}</h2>
       </div>
-      <div style={{ textAlign: 'right' }}>
-        <span style={{ fontSize: '7px', letterSpacing: '1.3px', color: '#d1b170' }}>AFTER</span>
-        <h2 style={{ font: '600 20px var(--display)', letterSpacing: '-0.6px', margin: '5px 0 0', color: '#f3f0e6' }}>{treatment}</h2>
-      </div>
+      <b style={{ fontSize: '8px', fontWeight: 600, color: '#ded3ad', border: '1px solid #4c6a57', padding: '6px 10px', background: '#0e2922' }}>{treatment}</b>
     </div>
     <div className="gallery-compare" style={{ '--position': `${position}%`, height: 'clamp(280px, 36vw, 440px)', position: 'relative', overflow: 'hidden', background: '#17382f' } as React.CSSProperties}>
       <img className="gallery-after-image" src={`/api/gallery/${id}/after`} alt={`${title} after treatment`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 42%' }} />
