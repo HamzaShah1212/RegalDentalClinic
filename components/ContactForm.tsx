@@ -32,7 +32,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="contact-form-panel" style={{ background: '#0d3029', border: '1px solid #315148', padding: '36px', marginTop: '30px' }}>
+    <div id="contact-form" className="contact-form-panel" style={{ background: '#0d3029', border: '1px solid #315148', padding: '36px', marginTop: '30px', scrollMarginTop: '100px' }}>
       {submitted ? (
         <div style={{ textAlign: 'center', padding: '20px 0' }}>
           <span style={{ fontSize: '24px', color: '#d2b271', display: 'block', marginBottom: '10px' }}>✳</span>
