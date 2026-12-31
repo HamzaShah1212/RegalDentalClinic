@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import BrandLogoClient from '@/components/BrandLogoClient';
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import type { DentistProfile } from '@/lib/dentist-profile';
 
@@ -73,7 +74,7 @@ export default function DentistProfileEditor() {
 
 
   return <main className="admin-page dentist-admin-page">
-    <header className="admin-header"><Link className="brand" href="/admin"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8 17.7 8 19.3 9.1 20 11c1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65" /></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></Link><span>CLINIC ADMINISTRATION</span><Link href="/">VIEW PUBLIC SITE ↗</Link></header>
+    <header className="admin-header"><BrandLogoClient href="/admin" ariaLabel="Admin dashboard" /><span>CLINIC ADMINISTRATION</span><Link href="/">VIEW PUBLIC SITE ↗</Link></header>
     <section className="admin-dashboard dentist-admin-dashboard">
       <div className="admin-title"><div><span className="admin-kicker">PUBLIC HOMEPAGE · TRUST & INTRODUCTION</span><h1>Dentist<br /><em>profile.</em></h1></div><Link className="admin-logout" href="/admin">← DASHBOARD</Link></div>
       <p className="dentist-admin-intro">Add verified professional details and a real portrait. The profile appears on the homepage only when you publish it.</p>

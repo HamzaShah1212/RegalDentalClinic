@@ -1,5 +1,7 @@
 import ToothScene from '@/components/ToothScene';
 import { MenuButton, Motion } from '@/components/Motion';
+import BrandLogo from '@/components/BrandLogo';
+import { getSiteBranding } from '@/lib/site-branding';
 import { getHeroContent } from '@/lib/home-content';
 import { DEFAULT_HERO_CONTENT } from '@/lib/home-content-types';
 import { getPublishedServices, type ServiceRecord } from '@/lib/services';
@@ -49,11 +51,12 @@ export default async function Home() {
     address: { '@type': 'PostalAddress', addressLocality: 'PWD, Rawalpindi', addressRegion: 'Punjab', addressCountry: 'PK' },
     areaServed: ['PWD Rawalpindi', 'Rawalpindi'],
   };
+  const branding = await getSiteBranding();
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }} />
     <Motion />
     <header className="site-header">
-      <a className="brand" href="#top" aria-label="Regal Dental Clinic home"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></a>
+      <BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor />
       <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="#care">Treatments</a><a href="/dentist">Our dentist</a><a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="#approach">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
       <a className="nav-cta" href="/appointment">BOOK NOW <Arrow /></a>
       <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button>
@@ -135,6 +138,6 @@ export default async function Home() {
         <div className="contact-bottom"><div><span>FIND THE CLINIC</span><p>PWD<br />Rawalpindi, Pakistan</p></div><div><span>CALL OR WHATSAPP</span><p><a href="tel:+923459477068">0345 9477068</a><br /><a href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WhatsApp ↗</a></p></div><div><span>FOLLOW ALONG</span><p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">@regaldentalclinicpwd ↗</a></p></div><div><span>VISIT DETAILS</span><p>Check current hours<br />before your visit.</p></div></div><span className="contact-flower" aria-hidden="true">✳</span></section>
     </main>
 
-    <footer className="site-footer"><a className="brand" href="#top"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></a><span className="footer-line">Thoughtful care. Brighter days.</span><span className="footer-copy">© {new Date().getFullYear()} REGAL DENTAL CLINIC · PWD, RAWALPINDI</span><a href="/before-after">BEFORE & AFTER</a><a href="/treatment-videos">TREATMENT VIDEOS</a><a className="back-top" href="#top">BACK TO TOP ↑</a></footer>
+    <footer className="site-footer"><BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor /><span className="footer-line">Thoughtful care. Brighter days.</span><span className="footer-copy">© {new Date().getFullYear()} REGAL DENTAL CLINIC · PWD, RAWALPINDI</span><a href="/before-after">BEFORE & AFTER</a><a href="/treatment-videos">TREATMENT VIDEOS</a><a className="back-top" href="#top">BACK TO TOP ↑</a></footer>
   </>;
 }

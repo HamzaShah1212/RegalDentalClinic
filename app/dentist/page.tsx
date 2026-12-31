@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { MenuButton } from '@/components/Motion';
+import BrandLogo from '@/components/BrandLogo';
+import { getSiteBranding } from '@/lib/site-branding';
 import { getDentistProfile, getDentistVideoEmbedUrl } from '@/lib/dentist-profile';
 
 export const dynamic = 'force-dynamic';
@@ -21,12 +23,10 @@ export default async function DentistPage() {
     databaseUnavailable = true;
   }
 
+  const branding = await getSiteBranding();
   return <main className="gallery-page dentist-profile-page">
     <header className="site-header gallery-header">
-      <Link className="brand" href="/" aria-label="Regal Dental Clinic home">
-        <span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span>
-        <span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span>
-      </Link>
+      <BrandLogo href="/" ariaLabel="Regal Dental Clinic home" branding={branding} />
       <nav className="nav-links" id="primary-navigation" aria-label="Main navigation">
         <Link href="/#care">Treatments</Link>
         <Link href="/dentist" aria-current="page">Our dentist</Link>
@@ -135,10 +135,7 @@ export default async function DentistPage() {
     </section>
 
     <footer className="site-footer gallery-footer">
-      <Link className="brand" href="/">
-        <span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/></svg></span>
-        <span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span>
-      </Link>
+      <BrandLogo href="/" ariaLabel="Regal Dental Clinic home" branding={branding} />
       <span>Thoughtful care. Brighter days.</span>
       <Link href="/before-after">BEFORE & AFTER</Link>
       <Link href="/treatment-videos">TREATMENT VIDEOS</Link>

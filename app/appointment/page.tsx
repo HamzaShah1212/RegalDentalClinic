@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { MenuButton } from '@/components/Motion';
+import BrandLogoClient from '@/components/BrandLogoClient';
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
@@ -43,7 +44,7 @@ export default function AppointmentPage() {
   return (
     <div className="gallery-page appointment-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="site-header is-scene-nav" style={{ position: 'relative' }}>
-        <a className="brand" href="/" aria-label="Home"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></a>
+        <BrandLogoClient href="/" ariaLabel="Home" />
         <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><Link href="/#care">Treatments</Link><Link href="/dentist">Our dentist</Link><Link href="/before-after">Before & After</Link><Link href="/treatment-videos">Treatment videos</Link><Link href="/#approach">About</Link><Link href="/#faq">FAQs</Link><Link href="/#contact">Contact</Link></nav>
         <a className="nav-cta" href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WHATSAPP <Arrow /></a>
         <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button><MenuButton />
@@ -116,7 +117,7 @@ export default function AppointmentPage() {
       </main>
 
       <footer className="site-footer" style={{ borderTop: '1px solid #2b4b40', padding: '25px 7.15%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '8px', color: '#9eb0a2' }}>
-        <a className="brand" href="/"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></a>
+        <BrandLogoClient href="/" ariaLabel="Home" />
         <span>© {new Date().getFullYear()} REGAL DENTAL CLINIC</span>
         <Link href="/">HOME</Link>
       </footer>

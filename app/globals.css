@@ -155,3 +155,9 @@ body{background:var(--paper);color:var(--ink)}.site-header{background:linear-gra
   .dentist-profile-card h2{font-size:28px !important}
   .treatment-video-card.is-featured iframe{max-height:54vh}
 }
+
+.brand-symbol-custom{width:auto;min-width:39px;max-width:150px;height:40px;display:flex;align-items:center}
+.brand-symbol-full{width:auto;max-width:210px;height:46px;display:flex;align-items:center}
+.brand-logo-img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
+.logo-preview-box{margin-top:24px;padding:22px;background:#081e19;border:1px solid #315649;display:grid;gap:14px;color:#f3f0e6}
+.logo-preview-label{font-size:7px;letter-spacing:1.3px;color:#d0b170;font-weight:700}

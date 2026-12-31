@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS site_branding_settings (
+  id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+  logo_data LONGBLOB NULL,
+  logo_mime VARCHAR(100) NULL,
+  brand_name VARCHAR(80) NOT NULL DEFAULT 'REGAL',
+  brand_tagline VARCHAR(80) NOT NULL DEFAULT 'DENTAL CLINIC',
+  show_text TINYINT(1) NOT NULL DEFAULT 1,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO site_branding_settings (id, brand_name, brand_tagline, show_text)
+VALUES (1, 'REGAL', 'DENTAL CLINIC', 1)
+ON DUPLICATE KEY UPDATE id = id;
