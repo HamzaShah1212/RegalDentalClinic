@@ -128,3 +128,10 @@ body{background:var(--paper);color:var(--ink)}.site-header{background:linear-gra
   .site-header .menu-button{display:flex;flex:none;width:44px;height:44px;align-items:center;justify-content:center;padding:8px;gap:6px}
   .site-header .menu-button i{display:block;width:24px;height:1px;background:#f2eee3}
 }
+
+@media (max-width:700px){
+  .service-preview-copy>span{font-size:7px;letter-spacing:1.25px}
+  .service-preview-copy p{font-size:9px;line-height:1.55}
+  .service-preview-copy b{font-size:7px;padding:6px 8px}
+  .service-item.is-active .service-number>span{color:#dfbd77}
+}
