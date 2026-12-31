@@ -115,3 +115,16 @@ body{background:var(--paper);color:var(--ink)}.site-header{background:linear-gra
 /* Keep the before/after photos comfortably sized on wide screens. */
 .gallery-case{width:min(100%,1100px);justify-self:center}.gallery-compare{height:clamp(360px,44vw,580px)}
 @media(max-width:700px){.gallery-compare{height:clamp(290px,83vw,460px)}}
+
+/* Keep the primary navigation usable at tablet widths. */
+@media (min-width:701px) and (max-width:900px){
+  .site-header{height:76px;padding:0 5%;background:rgba(7,28,24,.96)}
+  .site-header .brand{color:#f3f0e6}
+  .site-header .nav-links{display:none;position:absolute;top:76px;left:0;right:0;margin:0;padding:22px 5%;background:#0b2c25;border-top:1px solid #315148;flex-direction:column;gap:18px}
+  .site-header .nav-links.is-open{display:flex}
+  .site-header .nav-links a{color:#d1dbd1;font-size:13px}
+  .site-header .nav-cta{margin-left:auto;margin-right:14px;padding:12px 14px;border-color:#b99d62;color:#f3f0e6}
+  .site-header .nav-cta span{margin-left:12px}
+  .site-header .menu-button{display:flex;flex:none;width:44px;height:44px;align-items:center;justify-content:center;padding:8px;gap:6px}
+  .site-header .menu-button i{display:block;width:24px;height:1px;background:#f2eee3}
+}
