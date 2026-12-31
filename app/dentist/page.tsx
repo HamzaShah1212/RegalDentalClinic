@@ -48,7 +48,7 @@ export default async function DentistPage() {
       <span className="gallery-hero-mark" aria-hidden="true">✳</span>
     </section>
 
-    <section className="treatment-video-list" style={{ padding: '60px 10.2% 100px' }} aria-label="Dentist Profile">
+    <section className="treatment-video-list dentist-profile-section" aria-label="Dentist Profile">
       {!dentistProfile || !dentistProfile.published ? (
         <div className="gallery-empty">
           <span>{databaseUnavailable ? 'PROFILE UNAVAILABLE' : 'DENTIST PROFILE · MANAGED BY REGAL'}</span>
@@ -57,19 +57,19 @@ export default async function DentistPage() {
           <Link href="/appointment">Book an appointment ↗</Link>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 420px) minmax(0, 1fr)', gap: '48px', alignItems: 'start' }}>
-          <div style={{ background: '#102f28', border: '1px solid #31564a', overflow: 'hidden', position: 'sticky', top: '100px' }}>
+        <div className="dentist-profile-grid">
+          <div className="dentist-profile-photo">
             {dentistProfile.photo_url ? (
-              <img src={dentistProfile.photo_url} alt={dentistProfile.photo_alt || dentistProfile.full_name} style={{ width: '100%', height: '480px', objectFit: 'cover' }} loading="eager" />
+              <img src={dentistProfile.photo_url} alt={dentistProfile.photo_alt || dentistProfile.full_name} loading="eager" />
             ) : (
-              <div style={{ width: '100%', height: '480px', background: '#153f36', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#d5b775', fontSize: '14px', letterSpacing: '2px' }}>REGAL DENTAL</div>
+              <div className="dentist-profile-photo-placeholder">REGAL DENTAL</div>
             )}
             <div style={{ padding: '16px 20px', background: '#0a231d', borderTop: '1px solid #27443a', fontSize: '8px', letterSpacing: '1.5px', color: '#d5b775', fontWeight: 700 }}>
               REGAL DENTAL CLINIC · PWD, RAWALPINDI
             </div>
           </div>
 
-          <div style={{ background: '#102f28', border: '1px solid #31564a', padding: '40px' }}>
+          <div className="dentist-profile-card">
             <div className="section-label" style={{ marginBottom: '16px' }}><span>PROFESSIONAL PROFILE</span><span>VERIFIED CLINICAL CARE</span></div>
             <h2 style={{ font: '600 36px/1.1 var(--display)', letterSpacing: '-1px', color: '#f3f0e6', margin: '0 0 10px 0' }}>{dentistProfile.full_name}</h2>
             <p style={{ font: '500 15px/1.5 var(--body)', color: '#d2b271', margin: '0 0 24px 0' }}>{dentistProfile.qualifications}</p>
