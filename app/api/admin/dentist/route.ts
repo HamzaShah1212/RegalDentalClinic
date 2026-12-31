@@ -59,8 +59,8 @@ export async function PATCH(request: Request) {
     photo_alt: values.photo_alt,
     intro_video_url: values.intro_video_url,
   };
-  if (profile.published && (!profile.full_name || !profile.qualifications || !profile.pmdc_registration || years < 1 || !specializations.length || !profile.introduction || !profile.photo_url || !profile.photo_alt)) {
-    return NextResponse.json({ error: 'To publish, complete the name, qualifications, PMDC number, experience, at least one specialization, introduction, and portrait with alt text.' }, { status: 400 });
+  if (profile.published && !profile.full_name) {
+    return NextResponse.json({ error: 'To publish, please provide at least the doctor name.' }, { status: 400 });
   }
 
   try {
