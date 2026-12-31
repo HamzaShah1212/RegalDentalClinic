@@ -58,6 +58,13 @@ export default function BrandLogoClient({
             src={branding.logoUrl}
             alt={branding.brandName || 'Clinic logo'}
             className="brand-logo-img"
+            style={{
+              display: 'block',
+              height: branding.showText ? '74px' : '82px',
+              width: 'auto',
+              maxWidth: '280px',
+              objectFit: 'contain',
+            }}
           />
         </span>
       ) : (
