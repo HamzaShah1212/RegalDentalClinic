@@ -53,7 +53,16 @@ export async function POST(request: Request) {
       );
       return NextResponse.json({ ok: true, id: (result as { insertId: number }).insertId }, { status: 201 });
     } catch {
-      return NextResponse.json({ error: 'Could not save the video link to MySQL.' }, { status: 503 });
+      try {
+        await getPool().execute('ALTER TABLE client_treatment_videos ADD COLUMN video_url VARCHAR(1000) NULL');
+        const [result] = await getPool().execute(
+          'INSERT INTO client_treatment_videos (title, treatment, description, video_url, consent_confirmed, consented_at, published) VALUES (?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?)',
+          [title, treatment, description || null, videoUrl, published],
+        );
+        return NextResponse.json({ ok: true, id: (result as { insertId: number }).insertId }, { status: 201 });
+      } catch {
+        return NextResponse.json({ error: 'Could not save the video link to MySQL.' }, { status: 503 });
+      }
     }
   } else {
     if (!(file instanceof File) || file.size === 0) {
