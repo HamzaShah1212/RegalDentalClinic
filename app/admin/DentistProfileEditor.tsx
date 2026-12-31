@@ -58,6 +58,19 @@ export default function DentistProfileEditor() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not save the dentist profile.'); }
     finally { setBusy(false); }
   }
+  async function deleteProfile() {
+    if (!window.confirm('Are you sure you want to delete and reset the dentist profile?')) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const response = await fetch('/api/admin/dentist', { method: 'DELETE' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Could not delete the dentist profile.');
+      setDraft(emptyDraft);
+      setNotice('Dentist profile deleted and reset.');
+    } catch (reason) { setError(reason instanceof Error ? reason.message : 'Could not delete the dentist profile.'); }
+    finally { setBusy(false); }
+  }
+
 
   return <main className="admin-page dentist-admin-page">
     <header className="admin-header"><Link className="brand" href="/admin"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8 17.7 8 19.3 9.1 20 11c1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65" /></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></Link><span>CLINIC ADMINISTRATION</span><Link href="/">VIEW PUBLIC SITE ↗</Link></header>
@@ -78,7 +91,10 @@ export default function DentistProfileEditor() {
         <label className="admin-wide">PORTRAIT ALT TEXT<input value={draft.photo_alt} onChange={event => update('photo_alt', event.target.value)} maxLength={200} placeholder="Professional portrait of Dr. …" required={draft.published} /></label>
         <label className="admin-wide">INTRODUCTION VIDEO URL, OPTIONAL<input value={draft.intro_video_url} onChange={event => update('intro_video_url', event.target.value)} maxLength={1000} placeholder="MP4/WebM HTTPS URL, YouTube link, or Vimeo link" /><small>Use a short video with the dentist’s approval. Supported: direct MP4/WebM, YouTube, or Vimeo.</small></label>
         <label className="admin-consent admin-wide"><input type="checkbox" checked={draft.published} onChange={event => update('published', event.target.checked)} /><span><b>Publish dentist profile on the homepage</b><small>Publishing requires a name, qualifications, PMDC number, experience, at least one specialization, introduction, and portrait.</small></span></label>
-        <button className="admin-submit admin-wide" disabled={busy}>{busy ? 'SAVING PROFILE…' : 'SAVE DENTIST PROFILE ↗'}</button>
+        <div className="admin-wide" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <button className="admin-submit" style={{ flex: 1 }} disabled={busy}>{busy ? 'SAVING PROFILE…' : 'SAVE DENTIST PROFILE ↗'}</button>
+          <button type="button" onClick={deleteProfile} className="admin-delete" style={{ background: '#4a1515', color: '#f3f0e6', border: '1px solid #6b2626', padding: '15px 25px', fontSize: '8px', fontWeight: 700, letterSpacing: '.7px', cursor: 'pointer' }} disabled={busy}>DELETE / RESET PROFILE ↗</button>
+        </div>
       </form>}
     </section>
   </main>;

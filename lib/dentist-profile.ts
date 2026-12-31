@@ -70,6 +70,16 @@ export async function saveDentistProfile(profile: DentistProfile) {
       JSON.stringify(profile.specializations), profile.introduction, profile.photo_url, profile.photo_alt, profile.intro_video_url || null],
   );
 }
+export async function deleteDentistProfile() {
+  await getPool().execute(
+    `INSERT INTO dentist_profile_settings
+      (id, published, full_name, qualifications, pmdc_registration, years_experience, specializations, introduction, photo_url, photo_alt, intro_video_url)
+     VALUES (1, 0, '', '', '', 0, '[]', '', '', '', NULL)
+     ON DUPLICATE KEY UPDATE published = 0, full_name = '', qualifications = '',
+       pmdc_registration = '', years_experience = 0, specializations = '[]',
+       introduction = '', photo_url = '', photo_alt = '', intro_video_url = NULL`
+  );
+}
 
 export function getDentistVideoEmbedUrl(value: string) {
   try {

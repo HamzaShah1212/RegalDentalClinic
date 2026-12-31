@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isAdminRequest, isSameOriginRequest } from '@/lib/admin-auth';
-import { getDentistProfile, isSupportedDentistVideoUrl, saveDentistProfile, type DentistProfile } from '@/lib/dentist-profile';
+import { getDentistProfile, isSupportedDentistVideoUrl, saveDentistProfile, deleteDentistProfile, type DentistProfile } from '@/lib/dentist-profile';
 
 export const runtime = 'nodejs';
 
@@ -70,3 +70,14 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: 'Could not save the profile. Apply migration 007_dentist_profile.sql.' }, { status: 503 });
   }
 }
+export async function DELETE(request: Request) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: 'Request origin could not be verified.' }, { status: 403 });
+  if (!await isAdminRequest()) return NextResponse.json({ error: 'Sign in to delete the dentist profile.' }, { status: 401 });
+  try {
+    await deleteDentistProfile();
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: 'Could not delete the dentist profile.' }, { status: 503 });
+  }
+}
+
