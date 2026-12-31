@@ -3,6 +3,7 @@ import { MenuButton, Motion } from '@/components/Motion';
 import { getHeroContent } from '@/lib/home-content';
 import { DEFAULT_HERO_CONTENT } from '@/lib/home-content-types';
 import { getPublishedServices, type ServiceRecord } from '@/lib/services';
+import { getDentistProfile, getDentistVideoEmbedUrl, type DentistProfile } from '@/lib/dentist-profile';
 import ContactForm from '@/components/ContactForm';
 import type { Metadata } from 'next';
 
@@ -31,6 +32,11 @@ export default async function Home() {
     const rows = await getPublishedServices();
     visibleServices = rows.map((item: ServiceRecord, index) => ({ no: String(index + 1).padStart(2, '0'), slug: item.slug, code: item.code, title: item.title, desc: item.description, tags: item.tags, tone: item.tone, symbol: item.symbol, image: item.image_url, alt: item.image_alt }));
   } catch { /* Hide the treatment list if published services are unavailable. */ }
+  let dentistProfile: DentistProfile | null = null;
+  try {
+    const profile = await getDentistProfile();
+    if (profile.published) dentistProfile = profile;
+  } catch { /* Keep the homepage available before migration 007 is installed. */ }
   const serviceTotal = String(visibleServices.length).padStart(2, '0');
   const heroImageIsIllustrative = heroContent.hero_image_url.includes('images.unsplash.com') || heroContent.immersive_image_url.includes('images.unsplash.com');
 
@@ -48,7 +54,7 @@ export default async function Home() {
     <Motion />
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Regal Dental Clinic home"><span className="brand-symbol"><svg viewBox="0 0 40 40" fill="none"><path d="M20 34C17 28 8 23 8 15.5 8 10.8 11.1 8 15.3 8c2.4 0 4 1.1 4.7 3 1-2 2.8-3 5-3 4.1 0 7 2.9 7 7.2 0 6.8-8.8 13.4-12 18.8Z" stroke="currentColor" strokeWidth="1.65"/><path d="M13 19c3 2 6 2.5 9 .5 2-1.4 3.4-2.1 5.2-1.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg></span><span className="brand-copy"><b>REGAL</b><small>DENTAL CLINIC</small></span></a>
-      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="#care">Treatments</a><a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="#approach">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="#care">Treatments</a>{dentistProfile && <a href="#dentist">Our dentist</a>}<a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="#approach">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
       <a className="nav-cta" href="/appointment">BOOK NOW <Arrow /></a>
       <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button>
       <MenuButton />
@@ -108,12 +114,28 @@ export default async function Home() {
         <div className="story-content"><div className="section-label"><span>03 / A BETTER KIND OF VISIT</span></div><h2>Less wondering.<br /><em>More understanding.</em></h2><p>We want you to leave feeling clear about your care. That means room for questions, straightforward explanations, and decisions you can make with confidence.</p><div className="care-points"><div><i>01</i><span><b>Talk it through</b><small>Start with what matters to you.</small></span></div><div><i>02</i><span><b>See the full picture</b><small>Understand what we find and why.</small></span></div><div><i>03</i><span><b>Choose your next step</b><small>Agree on a plan at your own pace.</small></span></div></div><a className="button button-light" href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">Ask us a question <Arrow /></a></div>
       </section>
 
-      <section className="comfort-section" data-reveal><div className="comfort-mark">R<span>✳</span></div><div className="section-label"><span>04 / A NOTE FOR NERVOUS SMILES</span></div><h2>It’s okay to feel<br />a little <em>unsure.</em></h2><p>Dental visits can bring up a lot. Tell us what would make the experience feel easier. We can explain each step and give you space to ask for a pause.</p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">Tell us what you need <Arrow /></a></section>
+      {dentistProfile && <section className="dentist-section" id="dentist">
+        <div className="dentist-portrait"><img src={dentistProfile.photo_url} alt={dentistProfile.photo_alt} loading="lazy" /><span>REGAL DENTAL CLINIC · PWD, RAWALPINDI</span></div>
+        <div className="dentist-content">
+          <div className="section-label"><span>04 / MEET YOUR DENTIST</span><span>CARE STARTS WITH A CONVERSATION</span></div>
+          <h2>{dentistProfile.full_name}</h2>
+          <p className="dentist-qualifications">{dentistProfile.qualifications}</p>
+          <div className="dentist-credentials"><div><span>PMDC REGISTRATION</span><b>{dentistProfile.pmdc_registration}</b></div><div><span>YEARS OF EXPERIENCE</span><b>{dentistProfile.years_experience}+</b></div></div>
+          <p className="dentist-introduction">{dentistProfile.introduction}</p>
+          <div className="dentist-specializations"><span>AREAS OF PRACTICE</span><div>{dentistProfile.specializations.map(specialty => <b key={specialty}>{specialty}</b>)}</div></div>
+          {dentistProfile.intro_video_url && <div className="dentist-video"><span>MEET THE DENTIST · INTRODUCTION</span>{getDentistVideoEmbedUrl(dentistProfile.intro_video_url)
+            ? <iframe src={getDentistVideoEmbedUrl(dentistProfile.intro_video_url)!} title={`Introduction from ${dentistProfile.full_name}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            : <video controls playsInline preload="metadata"><source src={dentistProfile.intro_video_url} />Your browser does not support video playback.</video>}
+          </div>}
+        </div>
+      </section>}
 
-      <section className="faq-section" id="faq"><div className="faq-heading"><div className="section-label"><span>05 / A FEW HELPFUL ANSWERS</span></div><h2>Good to <em>know.</em></h2><p>Anything else? Send us a message and we’ll point you in the right direction.</p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">Ask the clinic <Arrow /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span><i>+</i></summary><p>{answer}</p></details>)}</div></section>
+      <section className="comfort-section" data-reveal><div className="comfort-mark">R<span>✳</span></div><div className="section-label"><span>{dentistProfile ? '05' : '04'} / A NOTE FOR NERVOUS SMILES</span></div><h2>It’s okay to feel<br />a little <em>unsure.</em></h2><p>Dental visits can bring up a lot. Tell us what would make the experience feel easier. We can explain each step and give you space to ask for a pause.</p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">Tell us what you need <Arrow /></a></section>
+
+      <section className="faq-section" id="faq"><div className="faq-heading"><div className="section-label"><span>{dentistProfile ? '06' : '05'} / A FEW HELPFUL ANSWERS</span></div><h2>Good to <em>know.</em></h2><p>Anything else? Send us a message and we’ll point you in the right direction.</p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">Ask the clinic <Arrow /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span><i>+</i></summary><p>{answer}</p></details>)}</div></section>
 
       <section className="contact-section" id="contact">
-        <div className="contact-top"><span>06 / YOUR NEXT STEP</span><span>PWD, RAWALPINDI · PAKISTAN</span></div>
+        <div className="contact-top"><span>{dentistProfile ? '07' : '06'} / YOUR NEXT STEP</span><span>PWD, RAWALPINDI · PAKISTAN</span></div>
         <div className="contact-main">
           <h2>Make room<br />for a <em>new smile.</em></h2>
           <div className="contact-action">

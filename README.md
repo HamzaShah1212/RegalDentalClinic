@@ -23,6 +23,7 @@ mysql -u root -p < db/migrations/002_appointments.sql
 mysql -u root -p < db/migrations/003_home_hero_content.sql
 mysql -u root -p < db/migrations/004_client_treatment_videos.sql
 mysql -u root -p < db/migrations/005_services.sql
+mysql -u root -p < db/migrations/007_dentist_profile.sql
 ```
 
 Create a dedicated app user in MySQL and grant it access only to this database:
@@ -48,7 +49,7 @@ npm install
 npm run dev
 ```
 
-The public patient gallery is at `/before-after`; staff sign in at `/admin`. The homepage comparison previews are managed separately in the “Homepage comparison” area and use the `smile_previews` table. If no preview is active, the home page shows three sample photo studies; active database previews replace those samples. Patient gallery cases use `before_after_cases`. An admin user must confirm informed patient permission before saving a patient case. Uploads start unpublished unless “Publish now” is checked. Each photo must be JPEG, PNG, or WebP and no larger than 8 MB. Consent confirmation and its timestamp are stored with the patient case.
+The public patient gallery is at `/before-after`; staff sign in at `/admin`. The dentist profile is managed at `/admin/dentist` and is only shown on the homepage after it is published. Staff can upload a portrait and edit qualifications, PMDC registration, experience, specializations, introduction, and an optional MP4/WebM, YouTube, or Vimeo introduction video.
 
 The hero copy and image URLs are editable at `/admin/hero`. Treatment videos are managed at `/admin/videos` and displayed on the separate `/treatment-videos` page; uploaded MP4 and WebM files up to 50 MB are stored in MySQL and require explicit permission confirmation before publishing. MySQL `max_allowed_packet` must be at least 64 MB for those uploads. Set it for new connections with `SET GLOBAL max_allowed_packet = 67108864;` if it resets after a MySQL restart.
 
