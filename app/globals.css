@@ -165,3 +165,25 @@ body{background:var(--paper);color:var(--ink)}.site-header{background:linear-gra
 }
 .logo-preview-box{margin-top:24px;padding:22px;background:#081e19;border:1px solid #315649;display:grid;gap:14px;color:#f3f0e6}
 .logo-preview-label{font-size:7px;letter-spacing:1.3px;color:#d0b170;font-weight:700}
+
+/* Responsive footer polish */
+.site-footer{min-height:84px;padding:22px 7.15%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;border-top:1px solid #1e3b33}
+.site-footer .brand{flex-shrink:0}
+.site-footer .brand-symbol-custom,.site-footer .brand-symbol-full{height:48px !important;width:auto !important;max-width:160px !important}
+.site-footer .brand-logo-img{height:48px !important;width:auto !important;max-width:160px !important;object-fit:contain !important}
+.site-footer .footer-line,.site-footer .footer-copy{font-size:10px;line-height:1.5;color:#9eb0a2}
+.site-footer>a:not(.brand){font-size:9px;letter-spacing:1px;font-weight:600;color:#d8decb;white-space:nowrap;transition:color .2s}
+.site-footer>a:not(.brand):hover{color:#d0ad68}
+.site-footer.gallery-footer>a:not(.brand){font-size:9px;letter-spacing:1px}
+@media (max-width:900px){
+  .site-footer{padding:24px 6%;justify-content:center;text-align:center;gap:14px 20px}
+}
+@media (max-width:700px){
+  .site-footer{flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:28px 6% calc(96px + env(safe-area-inset-bottom)) !important;gap:12px !important}
+  .site-footer .brand{margin-bottom:4px;justify-content:center}
+  .site-footer .brand-symbol-custom,.site-footer .brand-symbol-full{height:52px !important;max-width:180px !important}
+  .site-footer .brand-logo-img{height:52px !important;max-width:180px !important}
+  .site-footer>span{display:block;width:100%;font-size:11px;line-height:1.5;color:#9eb0a2}
+  .site-footer>a:not(.brand){display:inline-flex;align-items:center;justify-content:center;font-size:10px !important;letter-spacing:1.1px;padding:6px 10px;color:#e4e1d4}
+  .site-footer .footer-copy{font-size:9px !important;letter-spacing:.6px;color:#839789}
+}
