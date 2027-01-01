@@ -86,7 +86,16 @@ export default function TeamEditor() {
       const response = await fetch(editingId ? `/api/admin/team/${editingId}` : '/api/admin/team', {
         method: editingId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(draft),
+        body: JSON.stringify({
+          fullName: draft.full_name,
+          designation: draft.designation,
+          qualifications: draft.qualifications,
+          biography: draft.biography,
+          photoUrl: draft.photo_url,
+          photoAlt: draft.photo_alt,
+          sortOrder: draft.sort_order,
+          published: draft.published,
+        }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || 'Could not save team member.');
