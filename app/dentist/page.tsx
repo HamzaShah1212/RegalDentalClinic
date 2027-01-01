@@ -32,6 +32,9 @@ export default async function DentistPage() {
         <Link href="/dentist" aria-current="page">Our dentist</Link>
         <Link href="/before-after">Before & After</Link>
         <Link href="/treatment-videos">Treatment videos</Link>
+        <Link href="/gallery">Gallery</Link>
+        <Link href="/blogs">Dental blogs</Link>
+        <Link href="/privacy-policy">Privacy</Link>
         <Link href="/#approach">About</Link>
         <Link href="/#faq">FAQs</Link>
         <Link href="/#contact">Contact</Link>
