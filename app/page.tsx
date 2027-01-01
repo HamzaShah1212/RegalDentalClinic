@@ -180,13 +180,13 @@ export default async function Home() {
 
       <section className="comfort-section" data-reveal><div className="comfort-mark">R<span>✳</span></div><div className="section-label"><span>04 / A NOTE FOR NERVOUS SMILES</span></div><h2>It’s okay to feel<br />a little <em>unsure.</em></h2><p>Dental visits can bring up a lot. Tell us what would make the experience feel easier. We can explain each step and give you space to ask for a pause.</p><a href="#contact-form">Tell us what you need <Arrow /></a></section>
 
-      {clinicProfile.published && (clinicProfile.mission || clinicProfile.vision || clinicProfile.testimonials.length > 0 || clinicProfile.gallery_images.length > 0) && <section className="comfort-section" data-reveal>
+      {clinicProfile.published && (clinicProfile.mission || clinicProfile.vision || clinicProfile.testimonials.length > 0 || clinicProfile.gallery_images.length > 0) && <section className="comfort-section clinic-about-section" data-reveal>
         <div className="section-label"><span>ABOUT THE CLINIC</span><span>{clinicProfile.establishment_year ? `EST. ${clinicProfile.establishment_year}` : 'REGAL DENTAL CLINIC'}</span></div>
-        {clinicProfile.usp && <h2><em>{clinicProfile.usp}</em></h2>}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '22px', maxWidth: '900px' }}>
-          {clinicProfile.mission && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OUR MISSION</b>{clinicProfile.mission}</p>}
-          {clinicProfile.vision && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OUR VISION</b>{clinicProfile.vision}</p>}
-          {clinicProfile.official_email && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OFFICIAL EMAIL</b><a href={`mailto:${clinicProfile.official_email}`}>{clinicProfile.official_email}</a></p>}
+        {clinicProfile.usp && <h2 className="clinic-about-usp">{clinicProfile.usp}</h2>}
+        <div className="clinic-about-grid">
+          {clinicProfile.mission && <article><b>OUR MISSION</b><p>{clinicProfile.mission}</p></article>}
+          {clinicProfile.vision && <article><b>OUR VISION</b><p>{clinicProfile.vision}</p></article>}
+          {clinicProfile.official_email && <article><b>OFFICIAL EMAIL</b><p><a href={`mailto:${clinicProfile.official_email}`}>{clinicProfile.official_email}</a></p></article>}
         </div>
         {clinicProfile.testimonials.length > 0 && <div style={{ marginTop: '28px' }}><div className="section-label"><span>PATIENT TESTIMONIALS</span></div>{clinicProfile.testimonials.slice(0,4).map((item,index)=><blockquote key={`${item}-${index}`} style={{ borderLeft: '2px solid #d5b775', paddingLeft: '16px', margin: '12px 0', color: '#cbd5c9', fontSize: '12px' }}>{item}</blockquote>)}</div>}
         {clinicProfile.gallery_images.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', marginTop: '28px' }}>{clinicProfile.gallery_images.slice(0,8).map((url,index)=><img key={`${url}-${index}`} src={url} alt={`Regal Dental Clinic gallery image ${index+1}`} loading="lazy" style={{ width:'100%', height:'220px', objectFit:'cover', border:'1px solid #31564a' }}/>)}</div>}
