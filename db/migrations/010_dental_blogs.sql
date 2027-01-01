@@ -1,0 +1,21 @@
+USE regaldental;
+
+CREATE TABLE IF NOT EXISTS dental_blogs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(180) NOT NULL,
+  slug VARCHAR(180) NOT NULL,
+  excerpt VARCHAR(700) NOT NULL DEFAULT '',
+  content LONGTEXT NOT NULL,
+  image_url VARCHAR(1000) NOT NULL DEFAULT '',
+  image_alt VARCHAR(200) NOT NULL DEFAULT '',
+  author VARCHAR(160) NOT NULL DEFAULT 'Regal Dental Clinic',
+  meta_title VARCHAR(180) NOT NULL DEFAULT '',
+  meta_description VARCHAR(320) NOT NULL DEFAULT '',
+  published TINYINT(1) NOT NULL DEFAULT 0,
+  published_at DATETIME NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_dental_blogs_slug (slug),
+  KEY idx_dental_blogs_public (published, published_at)
+) ENGINE=InnoDB;
