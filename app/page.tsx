@@ -115,7 +115,7 @@ export default async function Home() {
     <Motion />
     <header className="site-header">
       <BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor />
-      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="/#care">Treatments</a><a href="/dentist">Our dentist</a><a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="/gallery">Gallery</a><a href="/blogs">Dental blogs</a><a href="/privacy-policy">Privacy</a><a href="/about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="#care">Treatments</a><a href="/dentist">Our dentist</a><a href="/before-after">Before &amp; After</a><a href="/treatment-videos">Treatment videos</a><a href="/gallery">Gallery</a><a href="/blogs">Dental blogs</a><a href="/privacy-policy">Privacy</a><a href="/about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
       <a className="nav-cta" href="/appointment">BOOK NOW <Arrow /></a>
       <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button>
       <MenuButton />

@@ -45,7 +45,7 @@ export default function AppointmentPage() {
     <div className="gallery-page appointment-page" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="site-header is-scene-nav" style={{ position: 'relative' }}>
         <BrandLogoClient href="/" ariaLabel="Home" />
-        <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><Link href="/#care">Treatments</Link><Link href="/dentist">Our dentist</Link><Link href="/before-after">Before & After</Link><Link href="/treatment-videos">Treatment videos</Link><Link href="/gallery">Gallery</Link><Link href="/blogs">Dental blogs</Link><Link href="/privacy-policy">Privacy</Link><Link href="/about">About</Link><Link href="/#faq">FAQs</Link><Link href="/#contact">Contact</Link></nav>
+        <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><Link href="/#care">Treatments</Link><Link href="/dentist">Our dentist</Link><Link href="/before-after">Before &amp; After</Link><Link href="/treatment-videos">Treatment videos</Link><Link href="/gallery">Gallery</Link><Link href="/blogs">Dental blogs</Link><Link href="/privacy-policy">Privacy</Link><Link href="/about">About</Link><Link href="/#faq">FAQs</Link><Link href="/#contact">Contact</Link></nav>
         <a className="nav-cta" href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WHATSAPP <Arrow /></a>
         <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button><MenuButton />
       </header>

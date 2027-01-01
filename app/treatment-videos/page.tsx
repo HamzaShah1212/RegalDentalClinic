@@ -22,7 +22,7 @@ export default async function TreatmentVideosPage() {
   return <main className="gallery-page treatment-videos-page">
     <header className="site-header gallery-header">
       <BrandLogo href="/" ariaLabel="Regal Dental Clinic home" branding={branding} />
-      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><Link href="/#care">Treatments</Link><Link href="/dentist">Our dentist</Link><Link href="/before-after">Before & After</Link><Link href="/treatment-videos" aria-current="page">Treatment videos</Link><Link href="/gallery">Gallery</Link><Link href="/blogs">Dental blogs</Link><Link href="/privacy-policy">Privacy</Link><Link href="/about">Your visit</Link><Link href="/#faq">FAQs</Link><Link href="/#contact">Contact</Link></nav>
+      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><Link href="/#care">Treatments</Link><Link href="/dentist">Our dentist</Link><Link href="/before-after">Before &amp; After</Link><Link href="/treatment-videos" aria-current="page">Treatment videos</Link><Link href="/gallery">Gallery</Link><Link href="/blogs">Dental blogs</Link><Link href="/privacy-policy">Privacy</Link><Link href="/about">About</Link><Link href="/#faq">FAQs</Link><Link href="/#contact">Contact</Link></nav>
       <Link className="nav-cta" href="/appointment">BOOK NOW <span aria-hidden="true">↗</span></Link>
       <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button><MenuButton />
     </header>
