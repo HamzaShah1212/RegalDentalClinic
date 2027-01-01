@@ -7,7 +7,6 @@ import { DEFAULT_HERO_CONTENT } from '@/lib/home-content-types';
 import { getPublishedServices, type ServiceRecord } from '@/lib/services';
 import { getDentistProfile, getDentistVideoEmbedUrl, type DentistProfile } from '@/lib/dentist-profile';
 import ContactForm from '@/components/ContactForm';
-import { getClinicProfile, EMPTY_CLINIC_PROFILE } from '@/lib/clinic-profile';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -35,8 +34,6 @@ export default async function Home() {
     const rows = await getPublishedServices();
     visibleServices = rows.map((item: ServiceRecord, index) => ({ no: String(index + 1).padStart(2, '0'), slug: item.slug, code: item.code, title: item.title, desc: item.description, tags: item.tags, tone: item.tone, symbol: item.symbol, image: item.image_url, alt: item.image_alt }));
   } catch { /* Hide the treatment list if published services are unavailable. */ }
-  let clinicProfile = EMPTY_CLINIC_PROFILE;
-  try { clinicProfile = await getClinicProfile(); } catch { /* Clinic profile is optional until migration 009 is installed. */ }
   let dentistProfile: DentistProfile | null = null;
   try {
     const profile = await getDentistProfile();
@@ -118,7 +115,7 @@ export default async function Home() {
     <Motion />
     <header className="site-header">
       <BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor />
-      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="#care">Treatments</a><a href="/dentist">Our dentist</a><a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="/gallery">Gallery</a><a href="/blogs">Dental blogs</a><a href="/privacy-policy">Privacy</a><a href="#approach">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
+      <nav className="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="/#care">Treatments</a><a href="/dentist">Our dentist</a><a href="/before-after">Before & After</a><a href="/treatment-videos">Treatment videos</a><a href="/gallery">Gallery</a><a href="/blogs">Dental blogs</a><a href="/privacy-policy">Privacy</a><a href="/about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
       <a className="nav-cta" href="/appointment">BOOK NOW <Arrow /></a>
       <button className="menu-button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><i></i><i></i></button>
       <MenuButton />
@@ -152,7 +149,7 @@ export default async function Home() {
       <section className="intro-band" data-reveal><span>THE REGAL APPROACH</span><p>You are a person before you are a patient. So we start by getting to know <em>you.</em></p><span className="intro-asterisk">✳</span></section>
 
       <section className="services-section" id="care">
-        <div className="services-intro"><div><div className="section-label"><span>02 / THE CARE MENU</span><span>MADE AROUND YOUR NEEDS</span></div><h2>One smile.<br /><em>Many ways to care.</em></h2></div><div className="services-side"><span className="side-star">✳</span><p>Not sure what you need? Start with a check-up and a conversation. We’ll help you understand your options, without rushing the decision.</p><a href="#approach">HOW A VISIT WORKS <span>↓</span></a></div></div>
+        <div className="services-intro"><div><div className="section-label"><span>02 / THE CARE MENU</span><span>MADE AROUND YOUR NEEDS</span></div><h2>One smile.<br /><em>Many ways to care.</em></h2></div><div className="services-side"><span className="side-star">✳</span><p>Not sure what you need? Start with a check-up and a conversation. We’ll help you understand your options, without rushing the decision.</p><a href="/about">HOW A VISIT WORKS <span>↓</span></a></div></div>
         <div className="services-showcase">
         <div className="service-list">{!visibleServices.length && <p className="service-empty">Please contact the clinic to ask about current treatment options.</p>}{visibleServices.map((item, index) => <a href={`/services/${item.slug}`} className={`service-item tone-${item.tone}${index === 0 ? ' is-active' : ''}`} key={item.slug} data-reveal data-service-index={index}>
           <div className="service-number"><span>{item.no}</span><i>{item.symbol}</i></div>
@@ -179,19 +176,6 @@ export default async function Home() {
       </section>
 
       <section className="comfort-section" data-reveal><div className="comfort-mark">R<span>✳</span></div><div className="section-label"><span>04 / A NOTE FOR NERVOUS SMILES</span></div><h2>It’s okay to feel<br />a little <em>unsure.</em></h2><p>Dental visits can bring up a lot. Tell us what would make the experience feel easier. We can explain each step and give you space to ask for a pause.</p><a href="#contact-form">Tell us what you need <Arrow /></a></section>
-
-      {clinicProfile.published && (clinicProfile.mission || clinicProfile.vision || clinicProfile.testimonials.length > 0 || clinicProfile.gallery_images.length > 0) && <section className="comfort-section clinic-about-section" data-reveal>
-        <div className="section-label"><span>ABOUT THE CLINIC</span><span>{clinicProfile.establishment_year ? `EST. ${clinicProfile.establishment_year}` : 'REGAL DENTAL CLINIC'}</span></div>
-        {clinicProfile.usp && <h2 className="clinic-about-usp">{clinicProfile.usp}</h2>}
-        <div className="clinic-about-grid">
-          {clinicProfile.mission && <article><b>OUR MISSION</b><p>{clinicProfile.mission}</p></article>}
-          {clinicProfile.vision && <article><b>OUR VISION</b><p>{clinicProfile.vision}</p></article>}
-          {clinicProfile.official_email && <article><b>OFFICIAL EMAIL</b><p><a href={`mailto:${clinicProfile.official_email}`}>{clinicProfile.official_email}</a></p></article>}
-        </div>
-        {clinicProfile.testimonials.length > 0 && <div style={{ marginTop: '28px' }}><div className="section-label"><span>PATIENT TESTIMONIALS</span></div>{clinicProfile.testimonials.slice(0,4).map((item,index)=><blockquote key={`${item}-${index}`} style={{ borderLeft: '2px solid #d5b775', paddingLeft: '16px', margin: '12px 0', color: '#cbd5c9', fontSize: '12px' }}>{item}</blockquote>)}</div>}
-        {clinicProfile.gallery_images.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', marginTop: '28px' }}>{clinicProfile.gallery_images.slice(0,8).map((url,index)=><img key={`${url}-${index}`} src={url} alt={`Regal Dental Clinic gallery image ${index+1}`} loading="lazy" style={{ width:'100%', height:'220px', objectFit:'cover', border:'1px solid #31564a' }}/>)}</div>}
-        {clinicProfile.tiktok_url && <a href={clinicProfile.tiktok_url} target="_blank" rel="noreferrer" style={{ marginTop:'24px', display:'inline-block', borderBottom:'1px solid #d5b775' }}>FOLLOW ON TIKTOK ↗</a>}
-      </section>}
 
       <section className="faq-section" id="faq"><div className="faq-heading"><div className="section-label"><span>05 / A FEW HELPFUL ANSWERS</span></div><h2>Good to <em>know.</em></h2><p>Anything else? Send us a message and we’ll point you in the right direction.</p><a href="#contact-form">Ask the clinic <Arrow /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span><i>+</i></summary><p>{answer}</p></details>)}</div></section>
 
