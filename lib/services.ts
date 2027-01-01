@@ -8,6 +8,11 @@ export type ServiceRecord = {
   title: string;
   description: string;
   details: string;
+  treatment_price?: string;
+  treatment_duration?: string;
+  required_visits?: string;
+  aftercare?: string;
+  warranty_policy?: string;
   tags: string[];
   tone: string;
   symbol: string;
@@ -18,7 +23,7 @@ export type ServiceRecord = {
 };
 
 type ServiceRow = RowDataPacket & Omit<ServiceRecord, 'tags'> & { tags: string };
-const serviceSelect = 'id, slug, code, title, description, details, tags, tone, symbol, image_url, image_alt, sort_order, published';
+const serviceSelect = 'id, slug, code, title, description, details, treatment_price, treatment_duration, required_visits, aftercare, warranty_policy, tags, tone, symbol, image_url, image_alt, sort_order, published';
 
 // Public service pages stay available before the services table is seeded.
 // Once published rows exist, the database remains the source of truth.

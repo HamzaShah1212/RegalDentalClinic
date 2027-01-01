@@ -27,7 +27,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   if ('error' in cleaned) return NextResponse.json({ error: cleaned.error }, { status: 400 });
   const item = cleaned.value;
   try {
-    const [result] = await getPool().execute('UPDATE services SET slug = ?, code = ?, title = ?, description = ?, details = ?, tags = ?, tone = ?, symbol = ?, image_url = ?, image_alt = ?, sort_order = ?, published = ? WHERE id = ?', [item.slug, item.code, item.title, item.description, item.details, JSON.stringify(item.tags), item.tone, item.symbol, item.imageUrl, item.imageAlt, item.sortOrder, item.published, id]);
+    const [result] = await getPool().execute('UPDATE services SET slug = ?, code = ?, title = ?, description = ?, details = ?, treatment_price = ?, treatment_duration = ?, required_visits = ?, aftercare = ?, warranty_policy = ?, tags = ?, tone = ?, symbol = ?, image_url = ?, image_alt = ?, sort_order = ?, published = ? WHERE id = ?', [item.slug, item.code, item.title, item.description, item.details, item.treatmentPrice, item.treatmentDuration, item.requiredVisits, item.aftercare, item.warrantyPolicy, JSON.stringify(item.tags), item.tone, item.symbol, item.imageUrl, item.imageAlt, item.sortOrder, item.published, id]);
     if ((result as { affectedRows: number }).affectedRows) return NextResponse.json({ ok: true });
     const [rows] = await getPool().execute<Array<import('mysql2/promise').RowDataPacket & { id: number }>>('SELECT id FROM services WHERE id = ? LIMIT 1', [id]);
     return rows.length ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'Service not found.' }, { status: 404 });

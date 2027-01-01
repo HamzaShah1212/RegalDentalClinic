@@ -72,6 +72,7 @@ export default async function DentistPage() {
           <div className="dentist-profile-card">
             <div className="section-label" style={{ marginBottom: '16px' }}><span>PROFESSIONAL PROFILE</span><span>VERIFIED CLINICAL CARE</span></div>
             <h2 style={{ font: '600 36px/1.1 var(--display)', letterSpacing: '-1px', color: '#f3f0e6', margin: '0 0 10px 0' }}>{dentistProfile.full_name}</h2>
+            {dentistProfile.designation && <p style={{ font: '700 10px/1.5 var(--body)', color: '#d5b775', letterSpacing: '1px', textTransform: 'uppercase', margin: '0 0 6px' }}>{dentistProfile.designation}</p>}
             <p style={{ font: '500 15px/1.5 var(--body)', color: '#d2b271', margin: '0 0 24px 0' }}>{dentistProfile.qualifications}</p>
             
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '28px', padding: '20px', background: '#0d2c25', border: '1px solid #284c40' }}>
@@ -83,6 +84,7 @@ export default async function DentistPage() {
                 <span style={{ display: 'block', fontSize: '7px', letterSpacing: '1.3px', color: '#8fa094', marginBottom: '4px' }}>YEARS OF EXPERIENCE</span>
                 <b style={{ font: '600 14px var(--display)', color: '#f3f0e6' }}>{dentistProfile.years_experience}+ Years</b>
               </div>
+              {dentistProfile.graduation_university && <div><span style={{ display: 'block', fontSize: '7px', letterSpacing: '1.3px', color: '#8fa094', marginBottom: '4px' }}>GRADUATED FROM</span><b style={{ font: '600 14px var(--display)', color: '#f3f0e6' }}>{dentistProfile.graduation_university}{dentistProfile.graduation_year ? ` · ${dentistProfile.graduation_year}` : ''}</b></div>}
             </div>
 
             {dentistProfile.introduction && (
@@ -92,6 +94,10 @@ export default async function DentistPage() {
               </div>
             )}
 
+            {dentistProfile.additional_qualifications && <div style={{ marginBottom: '28px' }}><h3 style={{ font: '600 12px var(--display)', letterSpacing: '1px', color: '#d5b775', textTransform: 'uppercase', marginBottom: '10px' }}>Additional Qualifications</h3><p style={{ font: '400 13px/1.8 var(--body)', color: '#c4d0c5', margin: 0, whiteSpace: 'pre-line' }}>{dentistProfile.additional_qualifications}</p></div>}
+            {dentistProfile.personal_story && <div style={{ marginBottom: '28px' }}><h3 style={{ font: '600 12px var(--display)', letterSpacing: '1px', color: '#d5b775', textTransform: 'uppercase', marginBottom: '10px' }}>Professional Journey</h3><p style={{ font: '400 13px/1.8 var(--body)', color: '#c4d0c5', margin: 0, whiteSpace: 'pre-line' }}>{dentistProfile.personal_story}</p></div>}
+            {dentistProfile.awards.length > 0 && <div style={{ marginBottom: '28px' }}><h3 style={{ font: '600 12px var(--display)', letterSpacing: '1px', color: '#d5b775', textTransform: 'uppercase', marginBottom: '10px' }}>Awards & Achievements</h3><ul style={{ margin: 0, paddingLeft: '18px', color: '#c4d0c5', fontSize: '12px', lineHeight: 2 }}>{dentistProfile.awards.map(item => <li key={item}>{item}</li>)}</ul></div>}
+            {dentistProfile.professional_memberships.length > 0 && <div style={{ marginBottom: '28px' }}><h3 style={{ font: '600 12px var(--display)', letterSpacing: '1px', color: '#d5b775', textTransform: 'uppercase', marginBottom: '10px' }}>Professional Memberships</h3><div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>{dentistProfile.professional_memberships.map(item => <span key={item} style={{ border: '1px solid #4c6959', padding: '7px 10px', color: '#d8ded5', fontSize: '9px' }}>{item}</span>)}</div></div>}
             {dentistProfile.specializations.length > 0 && (
               <div style={{ marginBottom: '32px' }}>
                 <span style={{ display: 'block', fontSize: '8px', letterSpacing: '1.3px', color: '#d5b775', fontWeight: 700, marginBottom: '12px' }}>AREAS OF PRACTICE</span>

@@ -24,6 +24,7 @@ mysql -u root -p < db/migrations/003_home_hero_content.sql
 mysql -u root -p < db/migrations/004_client_treatment_videos.sql
 mysql -u root -p < db/migrations/005_services.sql
 mysql -u root -p < db/migrations/007_dentist_profile.sql
+mysql -u root -p < db/migrations/009_clinic_complete_profile.sql
 ```
 
 Create a dedicated app user in MySQL and grant it access only to this database:

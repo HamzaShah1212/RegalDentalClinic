@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   if ('error' in cleaned) return NextResponse.json({ error: cleaned.error }, { status: 400 });
   const item = cleaned.value;
   try {
-    const [result] = await getPool().execute('INSERT INTO services (slug, code, title, description, details, tags, tone, symbol, image_url, image_alt, sort_order, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [item.slug, item.code, item.title, item.description, item.details, JSON.stringify(item.tags), item.tone, item.symbol, item.imageUrl, item.imageAlt, item.sortOrder, item.published]);
+    const [result] = await getPool().execute('INSERT INTO services (slug, code, title, description, details, treatment_price, treatment_duration, required_visits, aftercare, warranty_policy, tags, tone, symbol, image_url, image_alt, sort_order, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [item.slug, item.code, item.title, item.description, item.details, item.treatmentPrice, item.treatmentDuration, item.requiredVisits, item.aftercare, item.warrantyPolicy, JSON.stringify(item.tags), item.tone, item.symbol, item.imageUrl, item.imageAlt, item.sortOrder, item.published]);
     return NextResponse.json({ ok: true, id: (result as { insertId: number }).insertId }, { status: 201 });
   } catch (error) {
     const duplicate = typeof error === 'object' && error !== null && 'code' in error && error.code === 'ER_DUP_ENTRY';
