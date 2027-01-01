@@ -185,8 +185,9 @@ export default async function Home() {
               <a className="button button-light" href="/appointment">Book Appointment <Arrow /></a>
               <a className="button button-dark" href="https://wa.me/923459477068" target="_blank" rel="noreferrer" style={{ background: '#185142', color: '#f2f0e6', borderColor: '#315148', padding: '14px 17px', fontSize: '9px', fontWeight: 700, letterSpacing: '.7px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>WhatsApp Regal <Arrow /></a>
             </div>
-            <small style={{ display: 'block', marginTop: '14px', fontSize: '13px', lineHeight: '1.7', color: '#e6e2d3', fontWeight: 500 }}>
-              <strong style={{ color: '#d5b775' }}>Clinic Timings:</strong> Mon – Sat: 3:00 PM – 9:00 PM<br />
+            <small style={{ display: 'block', marginTop: '18px', fontSize: '15px', lineHeight: '1.7', color: '#f3efe4', fontWeight: 500, borderLeft: '2px solid #d5b775', paddingLeft: '12px' }}>
+              <strong style={{ color: '#d5b775', display: 'block', fontSize: '11px', letterSpacing: '1.2px', textTransform: 'uppercase', marginBottom: '4px' }}>Clinic Timings</strong>
+              Mon – Sat: 3:00 PM – 9:00 PM<br />
               Morning &amp; Sunday: On Call
             </small>
           </div>
