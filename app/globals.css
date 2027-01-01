@@ -175,6 +175,16 @@ body{background:var(--paper);color:var(--ink)}.site-header{background:linear-gra
 .site-footer>a:not(.brand){font-size:9px;letter-spacing:1px;font-weight:600;color:#d8decb;white-space:nowrap;transition:color .2s}
 .site-footer>a:not(.brand):hover{color:#d0ad68}
 .site-footer.gallery-footer>a:not(.brand){font-size:9px;letter-spacing:1px}
+
+/* Service detail full-image display & kicker spacing */
+.service-detail-copy .service-back{display:inline-block;margin-bottom:14px}
+.service-detail-copy .gallery-kicker{display:block;margin-top:4px}
+.service-detail-image{height:auto !important;min-height:0 !important;max-height:none !important;position:relative;overflow:hidden;border:1px solid #426453;background:#0a251f;display:flex;align-items:center;justify-content:center}
+.service-detail-image img{display:block;width:100% !important;height:auto !important;max-height:680px;object-fit:contain !important}
+@media (max-width:700px){
+  .service-detail-image{height:auto !important;min-height:0 !important;max-height:none !important}
+  .service-detail-image img{max-height:85vh}
+}
 @media (max-width:900px){
   .site-footer{padding:24px 6%;justify-content:center;text-align:center;gap:14px 20px}
 }
