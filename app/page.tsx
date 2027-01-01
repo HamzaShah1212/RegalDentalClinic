@@ -20,7 +20,7 @@ export const dynamic = 'force-dynamic';
 const faqs = [
   ['What can I expect at my first appointment?', 'Your visit starts with a conversation about your concerns and goals. Your dentist can assess your oral health, explain what they find in clear language, and discuss possible next steps with you.'],
   ['I feel nervous about dental treatment. What should I do?', 'Let the clinic know when you get in touch. You can share what makes you nervous, ask questions, and take the conversation at a pace that feels manageable.'],
-  ['How do I book a visit?', 'Send a message to @regaldentalclinicpwd on Instagram to ask about appointments and current clinic hours.'],
+  ['How do I book a visit?', 'Book online, call or WhatsApp 0345 9477068, or send us a message below. Clinic hours are Mon–Sat 3:00 PM – 9:00 PM (Morning & Sunday on call).'],
   ['How much will treatment cost?', 'Costs depend on your assessment and the treatment you choose. Ask the clinic for current fees and a clear treatment estimate before you decide.'],
 ];
 
@@ -50,6 +50,14 @@ export default async function Home() {
     telephone: '+923459477068',
     address: { '@type': 'PostalAddress', addressLocality: 'PWD, Rawalpindi', addressRegion: 'Punjab', addressCountry: 'PK' },
     areaServed: ['PWD Rawalpindi', 'Rawalpindi'],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '15:00',
+        closes: '21:00',
+      },
+    ],
   };
   const branding = await getSiteBranding();
   return <>
@@ -131,11 +139,11 @@ export default async function Home() {
               <a className="button button-light" href="/appointment">Book Appointment <Arrow /></a>
               <a className="button button-dark" href="https://wa.me/923459477068" target="_blank" rel="noreferrer" style={{ background: '#185142', color: '#f2f0e6', borderColor: '#315148', padding: '14px 17px', fontSize: '9px', fontWeight: 700, letterSpacing: '.7px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>WhatsApp Regal <Arrow /></a>
             </div>
-            <small>Ask the clinic for current availability and opening hours.</small>
+            <small>Mon – Sat: 3:00 PM – 9:00 PM · Morning &amp; Sunday: On Call</small>
           </div>
           <ContactForm />
         </div>
-        <div className="contact-bottom"><div><span>FIND THE CLINIC</span><p>PWD<br />Rawalpindi, Pakistan</p></div><div><span>CALL OR WHATSAPP</span><p><a href="tel:+923459477068">0345 9477068</a><br /><a href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WhatsApp ↗</a></p></div><div><span>FOLLOW ALONG</span><p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">@regaldentalclinicpwd ↗</a></p></div><div><span>VISIT DETAILS</span><p>Check current hours<br />before your visit.</p></div></div><span className="contact-flower" aria-hidden="true">✳</span></section>
+        <div className="contact-bottom"><div><span>FIND THE CLINIC</span><p>PWD<br />Rawalpindi, Pakistan</p></div><div><span>CALL OR WHATSAPP</span><p><a href="tel:+923459477068">0345 9477068</a><br /><a href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WhatsApp ↗</a></p></div><div><span>FOLLOW ALONG</span><p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">@regaldentalclinicpwd ↗</a></p></div><div><span>CLINIC TIMINGS</span><p>Mon – Sat: 3:00 PM – 9:00 PM<br />Morning &amp; Sunday: On Call</p></div></div><span className="contact-flower" aria-hidden="true">✳</span></section>
     </main>
 
     <footer className="site-footer"><BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor /><span className="footer-line">Thoughtful care. Brighter days.</span><span className="footer-copy">© {new Date().getFullYear()} REGAL DENTAL CLINIC · PWD, RAWALPINDI</span><a href="/before-after">BEFORE & AFTER</a><a href="/treatment-videos">TREATMENT VIDEOS</a><a className="back-top" href="#top">BACK TO TOP ↑</a></footer>

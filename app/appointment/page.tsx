@@ -16,7 +16,7 @@ export default function AppointmentPage() {
     phone: '',
     treatment: '',
     date: '',
-    time: 'Morning (10 AM - 1 PM)',
+    time: '3:00 PM - 6:00 PM (Mon - Sat)',
     notes: '',
   });
 
@@ -53,7 +53,7 @@ export default function AppointmentPage() {
       <main className="appointment-main" style={{ flex: 1, padding: '60px 7.15% 100px', maxWidth: '760px', margin: '0 auto', width: '100%' }}>
         <div className="admin-kicker">01 / APPOINTMENT BOOKING</div>
         <h1 style={{ font: '500 clamp(40px, 6vw, 60px)/1.02 var(--display)', letterSpacing: '-0.07em', margin: '18px 0 12px', color: '#f5f1e6' }}>Schedule your <em>visit.</em></h1>
-        <p style={{ fontSize: '11px', lineHeight: '1.7', color: '#b8c5ba', marginBottom: '32px' }}>Request your visit at Regal Dental Clinic in PWD, Rawalpindi. We will confirm your slot via WhatsApp or phone.</p>
+        <p style={{ fontSize: '11px', lineHeight: '1.7', color: '#b8c5ba', marginBottom: '32px' }}>Request your visit at Regal Dental Clinic in PWD, Rawalpindi. We will confirm your slot via WhatsApp or phone.<br /><strong style={{ color: '#d5b775' }}>Clinic Timings:</strong> Mon – Sat: 3:00 PM – 9:00 PM · Morning &amp; Sunday: On Call</p>
 
         {submitted ? (
           <div style={{ background: '#103229', border: '1px solid #34594b', padding: '36px', textAlign: 'center' }}>
@@ -100,9 +100,10 @@ export default function AppointmentPage() {
             <label style={{ display: 'grid', gap: '6px', color: '#d3c38e', fontSize: '7px', letterSpacing: '1px', fontWeight: 700 }}>
               PREFERRED TIME SLOT *
               <select value={formData.time} onChange={e => setFormData({ ...formData, time: e.target.value })} style={{ width: '100%', background: '#081f1a', border: '1px solid #426453', color: '#f4f0e6', padding: '11px', fontSize: '11px', outline: 'none' }}>
-                <option value="Morning (10 AM - 1 PM)">Morning (10:00 AM - 1:00 PM)</option>
-                <option value="Afternoon (2 PM - 5 PM)">Afternoon (2:00 PM - 5:00 PM)</option>
-                <option value="Evening (5 PM - 9 PM)">Evening (5:00 PM - 9:00 PM)</option>
+                <option value="3:00 PM - 6:00 PM (Mon - Sat)">3:00 PM – 6:00 PM (Mon – Sat)</option>
+                <option value="6:00 PM - 9:00 PM (Mon - Sat)">6:00 PM – 9:00 PM (Mon – Sat)</option>
+                <option value="Morning (On Call)">Morning (On Call)</option>
+                <option value="Sunday (On Call)">Sunday (On Call)</option>
               </select>
             </label>
             <label style={{ display: 'grid', gap: '6px', color: '#d3c38e', fontSize: '7px', letterSpacing: '1px', fontWeight: 700 }}>
