@@ -3,6 +3,7 @@ import { MenuButton } from '@/components/Motion';
 import BrandLogo from '@/components/BrandLogo';
 import { getSiteBranding } from '@/lib/site-branding';
 import { getClinicProfile } from '@/lib/clinic-profile';
+import { getPublishedClinicGallery } from '@/lib/clinic-gallery';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Clinic Gallery', description: 'View the clinic interior, exterior, team and equipment at Regal Dental Clinic in PWD, Rawalpindi.', alternates: { canonical: '/gallery' } };
@@ -11,7 +12,9 @@ export default async function GalleryPage() {
   const branding = await getSiteBranding();
   let profile = null;
   try { profile = await getClinicProfile(); } catch { /* The gallery remains available if the database is temporarily unavailable. */ }
-  const photos = profile ? [
+  let managedPhotos: Awaited<ReturnType<typeof getPublishedClinicGallery>> = [];
+  try { managedPhotos = await getPublishedClinicGallery(); } catch { /* Fall back to clinic profile photos before migration 011 is installed. */ }
+  const photos = managedPhotos.length ? managedPhotos.map(item => ({ url: item.image_url, label: item.title || item.category })) : profile ? [
     { url: profile.interior_photo_url, label: 'Clinic interior' },
     { url: profile.exterior_photo_url, label: 'Clinic exterior' },
     { url: profile.team_photo_url, label: 'Our team' },
