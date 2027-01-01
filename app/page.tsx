@@ -7,6 +7,7 @@ import { DEFAULT_HERO_CONTENT } from '@/lib/home-content-types';
 import { getPublishedServices, type ServiceRecord } from '@/lib/services';
 import { getDentistProfile, getDentistVideoEmbedUrl, type DentistProfile } from '@/lib/dentist-profile';
 import ContactForm from '@/components/ContactForm';
+import { getClinicProfile, EMPTY_CLINIC_PROFILE } from '@/lib/clinic-profile';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -34,6 +35,8 @@ export default async function Home() {
     const rows = await getPublishedServices();
     visibleServices = rows.map((item: ServiceRecord, index) => ({ no: String(index + 1).padStart(2, '0'), slug: item.slug, code: item.code, title: item.title, desc: item.description, tags: item.tags, tone: item.tone, symbol: item.symbol, image: item.image_url, alt: item.image_alt }));
   } catch { /* Hide the treatment list if published services are unavailable. */ }
+  let clinicProfile = EMPTY_CLINIC_PROFILE;
+  try { clinicProfile = await getClinicProfile(); } catch { /* Clinic profile is optional until migration 009 is installed. */ }
   let dentistProfile: DentistProfile | null = null;
   try {
     const profile = await getDentistProfile();
@@ -176,6 +179,19 @@ export default async function Home() {
       </section>
 
       <section className="comfort-section" data-reveal><div className="comfort-mark">R<span>✳</span></div><div className="section-label"><span>04 / A NOTE FOR NERVOUS SMILES</span></div><h2>It’s okay to feel<br />a little <em>unsure.</em></h2><p>Dental visits can bring up a lot. Tell us what would make the experience feel easier. We can explain each step and give you space to ask for a pause.</p><a href="#contact-form">Tell us what you need <Arrow /></a></section>
+
+      {clinicProfile.published && (clinicProfile.mission || clinicProfile.vision || clinicProfile.testimonials.length > 0 || clinicProfile.gallery_images.length > 0) && <section className="comfort-section" data-reveal>
+        <div className="section-label"><span>ABOUT THE CLINIC</span><span>{clinicProfile.establishment_year ? `EST. ${clinicProfile.establishment_year}` : 'REGAL DENTAL CLINIC'}</span></div>
+        {clinicProfile.usp && <h2><em>{clinicProfile.usp}</em></h2>}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '22px', maxWidth: '900px' }}>
+          {clinicProfile.mission && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OUR MISSION</b>{clinicProfile.mission}</p>}
+          {clinicProfile.vision && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OUR VISION</b>{clinicProfile.vision}</p>}
+          {clinicProfile.official_email && <p><b style={{ display: 'block', color: '#d5b775', marginBottom: '8px' }}>OFFICIAL EMAIL</b><a href={`mailto:${clinicProfile.official_email}`}>{clinicProfile.official_email}</a></p>}
+        </div>
+        {clinicProfile.testimonials.length > 0 && <div style={{ marginTop: '28px' }}><div className="section-label"><span>PATIENT TESTIMONIALS</span></div>{clinicProfile.testimonials.slice(0,4).map((item,index)=><blockquote key={`${item}-${index}`} style={{ borderLeft: '2px solid #d5b775', paddingLeft: '16px', margin: '12px 0', color: '#cbd5c9', fontSize: '12px' }}>{item}</blockquote>)}</div>}
+        {clinicProfile.gallery_images.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', marginTop: '28px' }}>{clinicProfile.gallery_images.slice(0,8).map((url,index)=><img key={`${url}-${index}`} src={url} alt={`Regal Dental Clinic gallery image ${index+1}`} loading="lazy" style={{ width:'100%', height:'220px', objectFit:'cover', border:'1px solid #31564a' }}/>)}</div>}
+        {clinicProfile.tiktok_url && <a href={clinicProfile.tiktok_url} target="_blank" rel="noreferrer" style={{ marginTop:'24px', display:'inline-block', borderBottom:'1px solid #d5b775' }}>FOLLOW ON TIKTOK ↗</a>}
+      </section>}
 
       <section className="faq-section" id="faq"><div className="faq-heading"><div className="section-label"><span>05 / A FEW HELPFUL ANSWERS</span></div><h2>Good to <em>know.</em></h2><p>Anything else? Send us a message and we’ll point you in the right direction.</p><a href="#contact-form">Ask the clinic <Arrow /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>{question}</span><i>+</i></summary><p>{answer}</p></details>)}</div></section>
 
