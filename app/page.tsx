@@ -10,8 +10,8 @@ import ContactForm from '@/components/ContactForm';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Regal Dental Clinic | Dentist in PWD, Rawalpindi',
-  description: 'Personalised family and cosmetic dental care in PWD, Rawalpindi. Explore check-ups, fillings, root canal treatment, crowns, bridges, and implants.',
+  title: 'Regal Dental Clinic | Dentist in PWD, Islamabad & Rawalpindi',
+  description: 'Regal Dental Clinic on Main PWD Road, Block C, Police Foundation, Islamabad & Rawalpindi. Dental implants, zirconium veneers, braces, clear aligners, root canals, crowns & cleanings. Mon–Sat 3:00 PM–9:00 PM.',
   alternates: { canonical: '/' },
 };
 
@@ -48,8 +48,17 @@ export default async function Home() {
     name: 'Regal Dental Clinic',
     url: 'https://regaldentalclinic.com',
     telephone: '+923459477068',
-    address: { '@type': 'PostalAddress', addressLocality: 'PWD, Rawalpindi', addressRegion: 'Punjab', addressCountry: 'PK' },
-    areaServed: ['PWD Rawalpindi', 'Rawalpindi'],
+    priceRange: '$$',
+    medicalSpecialty: 'Dentistry',
+    sameAs: ['https://instagram.com/regaldentalclinicpwd'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Main PWD Road, Block C, Police Foundation',
+      addressLocality: 'Islamabad',
+      addressRegion: 'Islamabad Capital Territory',
+      addressCountry: 'PK',
+    },
+    areaServed: ['PWD Islamabad', 'Police Foundation Islamabad', 'PWD Rawalpindi', 'Islamabad', 'Rawalpindi'],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -58,10 +67,47 @@ export default async function Home() {
         closes: '21:00',
       },
     ],
+    founder: {
+      '@type': 'Person',
+      name: dentistProfile?.full_name || 'Dr. Bilal',
+      jobTitle: dentistProfile?.qualifications || 'Dentist (BDS)',
+    },
+    ...(visibleServices.length > 0
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Dental Treatments',
+            itemListElement: visibleServices.map(service => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: service.title,
+                description: service.desc,
+                url: `https://regaldentalclinic.com/services/${service.slug}`,
+              },
+            })),
+          },
+        }
+      : {}),
   };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([question, answer]) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: answer,
+      },
+    })),
+  };
+
   const branding = await getSiteBranding();
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <Motion />
     <header className="site-header">
       <BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor />
@@ -143,7 +189,7 @@ export default async function Home() {
           </div>
           <ContactForm />
         </div>
-        <div className="contact-bottom"><div><span>FIND THE CLINIC</span><p>PWD<br />Rawalpindi, Pakistan</p></div><div><span>CALL OR WHATSAPP</span><p><a href="tel:+923459477068">0345 9477068</a><br /><a href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WhatsApp ↗</a></p></div><div><span>FOLLOW ALONG</span><p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">@regaldentalclinicpwd ↗</a></p></div><div><span>CLINIC TIMINGS</span><p>Mon – Sat: 3:00 PM – 9:00 PM<br />Morning &amp; Sunday: On Call</p></div></div><span className="contact-flower" aria-hidden="true">✳</span></section>
+        <div className="contact-bottom"><div><span>FIND THE CLINIC</span><p>Main PWD Road, Block C<br />Police Foundation, Islamabad</p></div><div><span>CALL OR WHATSAPP</span><p><a href="tel:+923459477068">0345 9477068</a><br /><a href="https://wa.me/923459477068" target="_blank" rel="noreferrer">WhatsApp ↗</a></p></div><div><span>FOLLOW ALONG</span><p><a href="https://instagram.com/regaldentalclinicpwd" target="_blank" rel="noreferrer">@regaldentalclinicpwd ↗</a></p></div><div><span>CLINIC TIMINGS</span><p>Mon – Sat: 3:00 PM – 9:00 PM<br />Morning &amp; Sunday: On Call</p></div></div><span className="contact-flower" aria-hidden="true">✳</span></section>
     </main>
 
     <footer className="site-footer"><BrandLogo href="#top" ariaLabel="Regal Dental Clinic home" branding={branding} nativeAnchor /><span className="footer-line">Thoughtful care. Brighter days.</span><span className="footer-copy">© {new Date().getFullYear()} REGAL DENTAL CLINIC · PWD, RAWALPINDI</span><a href="/before-after">BEFORE & AFTER</a><a href="/treatment-videos">TREATMENT VIDEOS</a><a className="back-top" href="#top">BACK TO TOP ↑</a></footer>
