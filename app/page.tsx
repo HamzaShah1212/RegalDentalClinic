@@ -187,7 +187,7 @@ export default async function Home() {
             </div>
             <small style={{ display: 'block', marginTop: '18px', fontSize: '15px', lineHeight: '1.7', color: '#f3efe4', fontWeight: 500, borderLeft: '2px solid #d5b775', paddingLeft: '12px' }}>
               <strong style={{ color: '#d5b775', display: 'block', fontSize: '11px', letterSpacing: '1.2px', textTransform: 'uppercase', marginBottom: '4px' }}>Clinic Timings</strong>
-              Mon – Sat: 3:00 PM – 9:00 PM<br />
+              <span style={{ whiteSpace: 'nowrap' }}>Mon – Sat: 3:00 PM – 9:00 PM</span><br />
               Morning &amp; Sunday: On Call
             </small>
           </div>
