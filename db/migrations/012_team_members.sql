@@ -1,0 +1,17 @@
+USE regaldental;
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  full_name VARCHAR(160) NOT NULL,
+  designation VARCHAR(160) NOT NULL DEFAULT '',
+  qualifications VARCHAR(255) NOT NULL DEFAULT '',
+  biography TEXT NOT NULL,
+  photo_url VARCHAR(1000) NOT NULL DEFAULT '',
+  photo_alt VARCHAR(200) NOT NULL DEFAULT '',
+  sort_order INT UNSIGNED NOT NULL DEFAULT 0,
+  published TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_team_members_public_order (published, sort_order, id)
+) ENGINE=InnoDB;

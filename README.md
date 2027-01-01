@@ -26,6 +26,8 @@ mysql -u root -p < db/migrations/005_services.sql
 mysql -u root -p < db/migrations/007_dentist_profile.sql
 mysql -u root -p < db/migrations/009_clinic_complete_profile.sql
 mysql -u root -p < db/migrations/010_dental_blogs.sql
+mysql -u root -p < db/migrations/011_clinic_gallery.sql
+mysql -u root -p < db/migrations/012_team_members.sql
 ```
 
 Create a dedicated app user in MySQL and grant it access only to this database:
@@ -51,7 +53,7 @@ npm install
 npm run dev
 ```
 
-The public patient gallery is at `/before-after`; staff sign in at `/admin`. The dentist profile is managed at `/admin/dentist` and is only shown on the homepage after it is published. Staff can upload a portrait and edit qualifications, PMDC registration, experience, specializations, introduction, and an optional MP4/WebM, YouTube, or Vimeo introduction video.
+The public patient gallery is at `/before-after`; the clinic photo gallery is at `/gallery`; staff sign in at `/admin`. Dentist profiles are managed at `/admin/dentist`, team profiles at `/admin/team`, and clinic information at `/admin/clinic`. Team members support individual portraits, qualifications, biographies, display ordering, and draft/published visibility.
 
 The hero copy and image URLs are editable at `/admin/hero`. Treatment videos are managed at `/admin/videos` and displayed on the separate `/treatment-videos` page; uploaded MP4 and WebM files up to 50 MB are stored in MySQL and require explicit permission confirmation before publishing. MySQL `max_allowed_packet` must be at least 64 MB for those uploads. Set it for new connections with `SET GLOBAL max_allowed_packet = 67108864;` if it resets after a MySQL restart.
 
